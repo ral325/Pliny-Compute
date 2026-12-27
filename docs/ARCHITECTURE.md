@@ -31,7 +31,7 @@ The hub is never attached to a donor's session, so its `CLAUDE.md` is never load
 
 ## A donated run, step by step
 
-1. **Start.** The donor's schedule fires. A new virtual machine starts with two repos attached: the project (which the donor cannot write to) and the donor's fork.
+1. **Start.** The donor's schedule fires. A new virtual machine starts with only the donor's fork attached. The run fetches the latest signed task list from the public project. **[test F3]**
 2. **Verify.** The saved prompt first runs a small verifier. The donor's cloud environment installed it from a setup script, so it does not come from the project. It checks the task list's signature, expiry date and pause flag. Any failure ends the run. **[test S9]**
 3. **Choose.** The task is picked by a fixed formula from the donor's name, the week and the open tasks. No claim server is needed. Two donors may sometimes do the same task, which is acceptable at this size and useful for comparing results.
 4. **Work.** The agent does that one task within its listed paths and size limits.
@@ -48,7 +48,7 @@ The hub is never attached to a donor's session, so its `CLAUDE.md` is never load
 | Network | **None** **[test S1]** | GitHub access uses a separate proxy and should still work |
 | Connectors | **Zero** | All connected apps are included by default, so setup must remove them and check |
 | Built-in GitHub tools | Blocked **[test S2]** | Antipode found they could reach a donor's other repos. The session needs only `git` |
-| Repositories | The project and the fork, nothing else | Limits what `git` can reach |
+| Repositories | The fork, nothing else | Limits what `git` can reach. The repo's own blocking rule works only with one repo attached |
 | GitHub connection | Claude GitHub App limited to selected repos, not `/web-setup` **[test S8]** | `/web-setup` sends a token that may cover every repo the donor can use |
 | Secrets and variables | None | Nothing to steal |
 | Usage credits | Off, checked at setup | With credits on, runs can continue at the donor's expense. A cloud run can't check this itself |
@@ -107,8 +107,8 @@ Task text is an instruction to an agent running in someone else's account, so it
 ## Known weak points
 
 - **Cloud scheduled tasks are a research preview.** Behavior and limits may change. Keep the design portable to option B.
-- **Setup may need Claude Code.** We have only seen GitHub tools blocked when the task is created from there. That could rule out donors who only use the web or phone app.
-- **Agent files load early.** A `CLAUDE.md` in an attached repo may be read before the verifier runs. Project repos therefore ban agent files, setup checks the fork's default branch for them (including linked folders), and everything else assumes the agent could be hijacked.
+- **Blocking tools without Claude Code is unproven.** A deny rule in the fork may do it, which would allow browser-only setup. See the [setup research](research/2026-12-27-setup-friction.md) and tests F1 and F2.
+- **Agent files load early.** A `CLAUDE.md` in an attached repo may be read before the verifier runs. Project repos therefore ban agent files, except one reviewed settings file that only denies tools, setup checks the fork's default branch for them (including linked folders), and everything else assumes the agent could be hijacked.
 - **"No network" is not airtight.** GitHub and Anthropic's API remain reachable. The defense is that the session holds nothing worth taking.
 - **The donor's settings are theirs.** We cannot enforce them. The run should check what it can and stop if something looks wrong.
 

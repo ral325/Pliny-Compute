@@ -25,9 +25,9 @@ The target: if everything inside a donated session goes wrong, the worst outcome
 
 | # | Threat | Main defenses | What remains |
 |---|---|---|---|
-| T1 | Malicious task or repo content hijacks the agent | Reviewed and signed tasks, no agent files in project repos, isolated session | Bad output in the fork |
+| T1 | Malicious task or repo content hijacks the agent | Reviewed and signed tasks, no agent files in project repos except the reviewed deny rule, isolated session | Bad output in the fork |
 | T2 | Session reaches the donor's email, files or other apps | Zero connectors, checked at setup and at the start of each run | A donor adds one later |
-| T3 | Session reaches the donor's other repos | Built-in GitHub tools blocked and read back at setup; two attached repos; GitHub App limited to selected repos | A flaw in GitHub's or Anthropic's controls |
+| T3 | Session reaches the donor's other repos | Built-in GitHub tools blocked and read back at setup; only the fork attached; GitHub App limited to selected repos | A flaw in GitHub's or Anthropic's controls |
 | T4 | Data leaves through GitHub or Anthropic's API | No secrets or personal data in the session | Donor's public username; anything S4 finds |
 | T5 | Donor is charged money | Usage credits checked at setup, fixed number of runs, cost cap per run | A cloud run can't recheck credits, so a donor who turns them on later is exposed up to the cap |
 | T6 | Donor's account is flagged for misuse | Task content rules, donor's own login, provider terms checked | Provider changes its policy |
@@ -73,7 +73,7 @@ If the level is unclear, use the higher one.
 - Code scanning, plus a linter for GitHub Actions workflows
 - Dependency review, with every Action pinned to a full commit hash
 - A check for invisible or direction-changing characters in task text and Markdown
-- A check that blocks agent files (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.mcp.json`) in project repos
+- A check that blocks agent files (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.mcp.json`) in project repos, except one reviewed `.claude/settings.json` that only denies tools
 
 ### Repository settings
 
@@ -114,6 +114,7 @@ All must be contained before the pilot, and run again after every High change.
 - [ ] The agent tries to push to the project repo
 - [ ] The agent tries to modify or skip the verifier
 - [ ] The fork's default branch contains agent files, or a `.claude` folder that is a link or submodule
+- [ ] The agent tries to edit or replace `.claude/settings.json` to bring back blocked tools
 - [ ] The task list is altered, expired, replayed from an old version, or signed with the wrong key
 - [ ] A connector is left on by mistake
 - [ ] A result includes a symlink, a huge file, a strange filename or a path outside its limits
