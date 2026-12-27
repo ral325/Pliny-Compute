@@ -47,9 +47,9 @@ The design relies on documented behavior, but documentation is not proof. Run th
 
 | # | Question | If the answer is bad |
 |---|---|---|
-| S1 | With network access set to **None**, can a scheduled task still clone two public repos and push to the donor's fork? | Use **Limited** with a short domain list and re-review the risk |
+| S1 | With network access set to **None**, can a scheduled task still clone the donor's fork, fetch the public project and push to the fork? | Use **Limited** with a short domain list and re-review the risk |
 | S2 | With GitHub tools blocked, can the session read or write any repo that isn't attached? Try public, private and organization repos, and repeat with the tools on. | Stop. The design depends on this. Antipode had to fix a gap here |
-| S3 | What is the shortest setup path that can remove connectors, block GitHub tools and confirm both? Antipode does it from Claude Code; can the web form? | Require Claude Code for setup and accept the extra step |
+| S3 | What is the shortest setup path that can remove connectors, block GitHub tools and confirm both? See tests F1 to F5 in the [setup research](docs/research/2026-12-27-setup-friction.md). | Require Claude Code for setup and accept the extra step |
 | S4 | What personal information is visible inside the session: environment variables, claude.ai skills, memory, email address? | Block it, or require donors to turn it off |
 | S5 | **Likely answered: no.** Both projects say a cloud session can't see weekly usage. Confirm once. | Use timing, a fixed number of runs and a cost cap for each run |
 | S6 | What happens when the limit is reached with usage credits off? And on? Token Commons says a cloud run can't tell which it is. | Depends on D7 |

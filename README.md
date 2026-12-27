@@ -42,7 +42,8 @@ The name has no connection to "Pliny the Liberator," the online persona known fo
 | [SECURITY.md](SECURITY.md) | Threat model, rules, and the review every change goes through |
 | [docs/PRIOR_ART.md](docs/PRIOR_ART.md) | What similar projects built and what to borrow |
 | [docs/PILOT.md](docs/PILOT.md) | A two-week test with friends that needs no code |
-| [docs/research/](docs/research/2026-12-27-source-review.md) | Detailed research notes |
+| [Setup research](docs/research/2026-12-27-setup-friction.md) | How simple setup can get, and what that costs in safety |
+| [Source review](docs/research/2026-12-27-source-review.md) | What we learned from two similar projects' code |
 | [docs/GOVERNANCE.md](docs/GOVERNANCE.md) | How control moves from one steward to the community |
 | [CLAUDE.md](CLAUDE.md) | Rules for AI agents that help build this repo |
 
