@@ -129,7 +129,7 @@ All of these must be true first:
 | # | Decision | Recommendation |
 |---|---|---|
 | D1 | Contribute, fork or build? | Build something small and borrow their patterns. Confirm after talking to both maintainers |
-| D2 | Name | Pliny Compute, chosen 2026-12-27. Check for conflicts before going public |
+| D2 | Name | Pliny Compute, after Pliny the Younger. Chosen 2026-12-27; the README explains the name |
 | D3 | License | Apache-2.0 for code, CC BY 4.0 for text |
 | D4 | First project | Text-only, sources in the repo, maintained by someone other than the steward if possible |
 | D5 | Second security reviewer | Needed before Phase 1 ends |

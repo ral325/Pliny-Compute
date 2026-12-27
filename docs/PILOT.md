@@ -11,7 +11,7 @@ Similar projects work but have very few donors. If motivation is the problem, au
 - One small **public** test repo with text only, sources included, and no agent files
 - Two weeks
 
-This planning repo stays private and is never attached to a donor's session.
+This planning repo is never attached to a donor's session.
 
 ## Each week
 

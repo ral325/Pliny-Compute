@@ -23,6 +23,16 @@ These are design requirements. The project does not launch until each one has be
 
 No system can promise zero risk. [SECURITY.md](SECURITY.md) says what could still go wrong and how the damage is contained.
 
+## Why "Pliny"?
+
+The project is named after Pliny the Younger, a Roman lawyer and writer who gave generously to his hometown of Comum, now Como in Italy. He paid for a library and set up a fund to support local children.
+
+When the town needed a teacher, he offered to cover only a third of the cost. He wanted the parents to pay the rest and choose the teacher themselves, because people take more care with something they have a stake in.
+
+That is the idea here: people give what they can spare, and the community has a say in how it's used.
+
+The name has no connection to "Pliny the Liberator," the online persona known for AI jailbreaks.
+
 ## Read next
 
 | File | What it covers |
