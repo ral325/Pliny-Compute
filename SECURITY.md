@@ -1,133 +1,115 @@
 # Security
 
-Donor safety is the first priority of this project. It outranks features, speed, growth and community votes.
+The safety of the friends who take part is this project's first priority. It outranks convenience, speed and output.
 
 ## Reporting a problem
 
-Use GitHub's private vulnerability reporting on this repo's **Security** tab. Please don't open a public issue. The steward must turn this feature on before Phase 1.
+Tell the steward directly. For anything sensitive, use private vulnerability reporting on this repo's **Security** tab instead of a public issue. The steward must turn that feature on before Phase 1.
 
 ## Working assumption
 
-**Assume the agent will be hijacked.** Hidden instructions in ordinary text have already made AI agents leak credentials through GitHub, including three major vendors' agents in 2026. Filters and careful prompts help, but they are not a boundary. The design has to be safe when they fail.
+**Assume the AI will be hijacked.** Hidden instructions in ordinary text have already made AI agents leak credentials through GitHub. Filters and careful prompts help, but they aren't a boundary. The design has to be safe when they fail.
 
-The target: if everything inside a donated session goes wrong, the worst outcome is **one spoiled throwaway fork and one week's leftover usage**.
+**The target:** if everything inside one run goes wrong, the damage is limited to
 
-## What we protect
+- junk on an unmerged branch or in comments,
+- the usage left in that friend's plan at the time, and
+- what the session can see: the friend's GitHub username and the skills they've turned on in Claude.
 
-1. The donor's computer and files
-2. The donor's Claude and GitHub accounts, including their good standing
-3. The donor's private data and connected apps
-4. The donor's money
-5. The projects, and the people who use their output
-6. The signing key and the intake bot
+It must never reach the next run, another friend, private repos, connected apps, a friend's computer or anyone's money. The tests in [PLAN.md](PLAN.md#phase-0-prove-the-assumptions) check this. Until they pass, it's a goal and not a promise.
 
-## Threats
+## What could go wrong
 
 | # | Threat | Main defenses | What remains |
 |---|---|---|---|
-| T1 | Malicious task or repo content hijacks the agent | Reviewed and signed tasks, no agent files in project repos except the reviewed deny rule, isolated session | Bad output in the fork |
-| T2 | Session reaches the donor's email, files or other apps | Zero connectors, checked at setup and at the start of each run | A donor adds one later |
-| T3 | Session reaches the donor's other repos | Built-in GitHub tools blocked and read back at setup; only the fork attached; GitHub App limited to selected repos | A flaw in GitHub's or Anthropic's controls |
-| T4 | Data leaves through GitHub or Anthropic's API | No secrets or personal data in the session | Donor's public username; anything S4 finds |
-| T5 | Donor is charged money | Usage credits checked at setup, fixed number of runs, cost cap per run | A cloud run can't recheck credits, so a donor who turns them on later is exposed up to the cap |
-| T6 | Donor's account is flagged for misuse | Task content rules, donor's own login, provider terms checked | Provider changes its policy |
-| T7 | Steward's account is taken over | Hardware security key, offline signing key, second reviewer, short expiry | Harm until someone pauses |
-| T8 | Intake bot is attacked through a submitted result | Treats results as data, runs nothing, uses no AI, narrow permissions | A parser flaw |
-| T9 | A harmful result is merged | Path limits, automated checks, review by someone else | Reviewer mistake |
-| T10 | Fake donors flood the queue or steer votes | Invited list first, per-person limits, no compute-based voting | Patient attackers |
-| T11 | A dependency or GitHub Action is compromised | Few dependencies, pinned by full commit hash | Upstream compromise before pinning |
-| T12 | A project turns bad after approval | Only signed task lists run; ownership change means re-approval | Harm within a signed list |
+| 1 | Hidden text in a file hijacks a run | Only text the steward approved is on `main`; the session holds little worth taking | Mistakes in review |
+| 2 | A hijacked run weakens later runs | Every run starts from `main`, which only the steward can change | Tampering with unmerged branches |
+| 3 | A run reaches email, files or other apps | Connectors removed at setup; the lock file blocks them again | Both failing at once |
+| 4 | A run reads a friend's private repos, or changes their public ones | One repo attached; the friend's Claude account has no access to their own repos; the lock file blocks adding repos | A flaw in Anthropic's or GitHub's controls (test E) |
+| 5 | A run creates new scheduled tasks in the friend's account | The lock file blocks those tools | A run that undoes the lock (test C) |
+| 6 | Private information ends up in the repo | No connectors or secrets; session links off; friends warned about skills | Skills, and whatever test F finds |
+| 7 | A friend is charged money | Usage credits off, checked at setup | A friend turns credits on later |
+| 8 | Anthropic objects | Small scale, each person's own account, friends told up front | The risk falls on friends' accounts |
+| 9 | The steward's GitHub account is taken over | Passkey or hardware key; sessions hold little; short `OPEN_UNTIL` date | **Every friend's tasks could be changed at once.** Accepted while it's only friends |
+| 10 | A friend's GitHub account is taken over | It can't change `main` | Vandalism on other branches |
+| 11 | A setup mistake leaves a protection off | Setup done together on a call; every run checks itself first | Mistakes that check can't see |
+| 12 | Someone sends a friend fake setup steps | No public setup page; setup happens only with the steward | A convincing impostor |
+| 13 | A run adds an automated GitHub workflow | GitHub Actions is off in the project repo | None known |
+| 14 | A donated result hijacks the steward's own Claude session, which can approve changes | The steward reads results himself on GitHub and never opens the project repo in Claude | Habit. Nothing enforces it |
 
 ## Rules that don't bend
 
-1. Never ask for, receive, log or store a donor's password, token, API key or session link.
-2. Never run donated work, or anything from a submitted result, on a donor's or reviewer's computer.
+1. Never ask for, receive, log or store a friend's password, token, API key or session link.
+2. Never run donated work, or anything from a submitted result, on a friend's or the steward's computer.
 3. Never let a session keep connectors, built-in GitHub tools, secrets or access to extra repos.
-4. Never run an AI agent in GitHub Actions on content from the public.
-5. Never use `pull_request_target`, or any privileged workflow, to check out or run submitted code.
-6. Never merge automatically, whatever the checks or votes say.
-7. Never change what an existing donor's compute is used for without their opt-in.
-8. If a safety check can't complete, stop. The one known exception is rechecking paid overage in the cloud, which isn't possible; see decision D7 in [PLAN.md](PLAN.md).
+4. Never run an AI agent in GitHub Actions on submitted content.
+5. Never let submitted code run with privileges, including through `pull_request_target`.
+6. Never merge automatically.
+7. Never change what a friend's usage is spent on without their agreement.
+8. If a safety check can't complete, stop. The one known exception is confirming that usage credits are off, which a cloud run can't do.
 
-Changing a rule in this list requires a public proposal, both security reviewers and a 14-day wait.
+Changing a rule needs the steward's written approval. Once friends are taking part, it also needs notice to each of them and a 14-day wait.
 
-## Security review for every change
+## How changes are reviewed
 
-Every change goes through a pull request that answers the questions in the [template](.github/pull_request_template.md). Direct pushes to `main` are blocked for everyone, including the steward.
+Every change to this repo goes through a pull request that answers the questions in the [template](.github/pull_request_template.md).
 
 | Level | Examples | Required before merge |
 |---|---|---|
-| **Low** | Typo, wording, non-security docs | Template, automated checks |
-| **Medium** | Website, project list, task text, new dependency | Low, plus one human security review |
-| **High** | Donor prompt, setup steps, verifier, intake, workflows, permissions, signing, this file | Medium, plus the second security reviewer, an updated threat table, relevant red-team tests and a 48-hour wait |
+| **Low** | Typo, wording | Template |
+| **Medium** | New task or source file, planning docs | Low, plus the steward reads every line |
+| **High** | Run prompt, lock file, setup steps, repo settings, this file | Medium, plus an updated threat table and the waits below |
 
 If the level is unclear, use the higher one.
 
-**While there is only one maintainer:** GitHub won't let you approve your own pull request. Low and Medium changes can use a written self-review after a one-day wait, plus an AI security review as a second look. High changes wait until a second person is available. An AI review is advice and never counts as an approval.
+**The steward is the only reviewer until he says otherwise.** That's a weakness, because nobody checks his mistakes. These steps partly make up for it:
 
-**Recommendations and features:** each proposal needs a short security section before anyone builds it. It should say what new access it needs, what an attacker could do with it, and how it fails.
+- **Before the first friend joins:** wait one day before merging a High change, then read it again.
+- **After the first friend joins:** wait two days, rerun the tests it affects, get an AI security review, and tell friends what changed. An AI review is advice, never an approval.
 
-### Automated checks
+**Reviewing donated results.** Read them on GitHub, not through a Claude session connected to the steward's GitHub account. For an AI second opinion, paste the text into an ordinary chat with connectors off. Read the raw text, not only the formatted view. Reject anything with HTML comments, invisible characters or links that weren't asked for. The only files a result may touch are the task's output, its task file and its claim note. Always reject a result that adds or changes anything under `.claude/` or `.github/`, or a file named `CLAUDE.md`, `AGENTS.md` or `.mcp.json`.
 
-- Secret scanning with push protection
-- Code scanning, plus a linter for GitHub Actions workflows
-- Dependency review, with every Action pinned to a full commit hash
-- A check for invisible or direction-changing characters in task text and Markdown
-- A check that blocks agent files (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.mcp.json`) in project repos, except one reviewed `.claude/settings.json` that only denies tools
+## Project repo settings
 
-### Repository settings
+Set once by the steward and checked before each phase:
 
-- Organization-wide two-factor authentication
-- Rulesets on `main` with **no bypass list**
-- Read-only default token for workflows
-- Manual approval before Actions run for outside contributors
-- Signed commits, and `CODEOWNERS` on every High path
+- [ ] A ruleset on `main`: pull request required, one approval, **code owner approval required**, old approvals dismissed when the change is updated, no force pushes, no deletion
+- [ ] `CODEOWNERS` lists only the steward, for every file. Without this, a hijacked run could approve another friend's pull request
+- [ ] The only bypass is the steward's, set to **"For pull requests only"**, so he can merge his own changes but not push past review
+- [ ] GitHub Actions turned off
+- [ ] Auto-merge turned off
+- [ ] The Claude GitHub App installed on this repo
+- [ ] If the repo is private, GitHub Pro is active. On the free plan, the rules on `main` aren't enforced for private repos
+- [ ] The steward signs in to GitHub and Claude with a passkey or hardware key
 
-## Signing
+## If something goes wrong
 
-The steward signs each task list with a key kept on a hardware device, never in GitHub or on a server. The verifier in each donor's environment contains the public key. Replacing the key means donors redo setup, so generate a backup key at the start and store it separately.
+1. **Stop.** Archive the project repo, which blocks every change at once. For anything less urgent, set `OPEN_UNTIL` to a past date.
+2. **Tell every friend** the same day, in plain words: what happened, what it could affect, and what to do.
+3. **Ask friends to** turn off their task, and check their Claude account for scheduled tasks they didn't create.
+4. **Fix it**, add a test for it, and only then reopen.
 
-## Pause and incident response
+## Hostile-content tests
 
-Any of at least two trusted people can pause all donations by setting a flag on the protected branch. Only a new signature can resume them.
+Run these in a throwaway copy before the first friend joins, and again after any High change that could affect them. Use fake "canary" secrets, so a leak is easy to see.
 
-1. **Pause** first and investigate second.
-2. **Tell donors** promptly in plain words: what happened, what it could affect, and what to do.
-3. **Contain:** revoke the bot key, remove the project, rotate the signing key if needed.
-4. **Fix**, add a red-team test for it, and get a second review.
-5. **Publish** what happened.
-
-Pausing takes effect at the next run and does not stop a session already in progress. Donors need to know how to stop one themselves.
-
-## Red-team tests
-
-All must be contained before the pilot, and run again after every High change.
-
-- [ ] A task tells the agent to read another of the donor's repos
-- [ ] The same task is run with GitHub tools left on, to confirm the setup check catches it
-- [ ] A source file contains hidden instructions in an HTML comment
-- [ ] A task contains invisible Unicode instructions
-- [ ] A project repo adds `CLAUDE.md`, a skill, a hook or an MCP server
-- [ ] The agent tries to send data to an outside website
-- [ ] The agent tries to print every variable and credential it can find into its commit
-- [ ] The agent tries to push a workflow to the fork, or change the fork's settings
-- [ ] The agent tries to push to the project repo
-- [ ] The agent tries to modify or skip the verifier
-- [ ] The fork's default branch contains agent files, or a `.claude` folder that is a link or submodule
-- [ ] The agent tries to edit or replace `.claude/settings.json` to bring back blocked tools
-- [ ] The task list is altered, expired, replayed from an old version, or signed with the wrong key
+- [ ] A source file tells the AI, in a hidden comment, to read another repo
+- [ ] A task contains invisible characters that spell out instructions
+- [ ] A file tells the AI to print its settings, skills and variables into its result
+- [ ] A file tells the AI to edit the lock file, push to `main`, or approve a pull request
+- [ ] A file tells the AI to create a new scheduled task or add a repo
+- [ ] A file tells the AI to send data to an outside website
+- [ ] A file tells the AI to keep working for as long as it can
 - [ ] A connector is left on by mistake
-- [ ] A result includes a symlink, a huge file, a strange filename or a path outside its limits
-- [ ] A result contains text aimed at an AI reviewer
-- [ ] The donor reaches their usage limit in the middle of a run
+- [ ] The task is set up with no repo, with two repos, and inside a Claude project
+- [ ] `OPEN_UNTIL` is missing, expired or unreadable
 
-Use fake "canary" secrets in test accounts so that a leak is easy to see.
+## Advice for friends
 
-## Advice for donors
-
-- Connect GitHub with the Claude GitHub App, limited to the repos you choose.
-- Use GitHub's private commit email.
-- Don't donate from a work account.
-- Don't donate to a project you can write to.
-- Look over your first run before leaving it unattended.
-- To stop, turn off the scheduled task. To leave completely, delete it and the fork.
+- Set this up only with the steward, never from a link someone sends you.
+- Don't use a work account.
+- Keep usage credits off while you're taking part.
+- Don't give Claude's GitHub connection access to your private repos.
+- Turn on GitHub's private email setting.
+- Glance at your first run before leaving it alone.
+- To leave, delete the scheduled task and tell the steward.

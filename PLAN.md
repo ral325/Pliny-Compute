@@ -1,160 +1,112 @@
 # Plan
 
-Last updated: 2026-12-27. Status: draft for the steward's approval. No code gets written until Phase 0 is approved.
+Last updated: 2026-12-27. Status: draft. No code gets written until the steward approves Phase 0.
 
 ## Goal
 
-Let someone donate leftover AI usage to a project they care about, with one short setup and no ongoing effort, without putting their computer, accounts, data or money at risk.
+Let a group of friends put their leftover weekly Claude usage toward one shared goal, automatically, without putting anyone's computer, accounts, data or money at risk.
+
+**This is the end state for now.** We are not building toward a public service. That changes only when the steward says so.
 
 ### Priorities, in order
 
 When two of these conflict, the higher one wins.
 
-1. **Donor safety.** Taking part must not be a way to compromise a donor.
-2. **Low friction.** Setup happens once. After that, nothing is required.
-3. **Useful output.** Work is worth more than the time it takes to review.
-4. **Fair control.** The community gains power over time, without weakening 1.
+1. **Safety.** Taking part must not be a way to compromise a friend.
+2. **Low friction, a close second.** Setup happens once and takes minutes. After that, nothing is required. If it takes effort, people won't keep it on.
+3. **Useful output.** A result is worth more than the time it takes to review.
+4. **A shared say.** Everyone who gives helps choose the goal.
 
-### Out of scope for now
+### Out of scope
 
-- Anything that needs work outside GitHub
-- Private repositories, personal data, or projects that need secrets
-- Payments, tokens, rewards or resale of compute
-- AI providers other than Claude (revisit after the pilot)
-- Running donated work on donors' own computers
+- Anyone the steward hasn't invited
+- Running donated work on a friend's computer
+- Code tasks, at first. A bad paragraph is an error; a bad script can be an attack
+- Work that needs secrets, personal data or websites outside the repo
+- Payments, rewards, or AI providers other than Claude
 
-## Recommended design in brief
+## The design in brief
 
-Each donor creates a **Claude Code cloud scheduled task in their own account**. It starts shortly before their weekly reset, runs in a temporary virtual machine hosted by Anthropic, has no connectors, no built-in GitHub tools and no general internet access, and pushes its result only to the donor's fork. A bot checks the result as plain data and opens a pull request. A person who is not the donor reviews it.
+Each friend creates a **weekly cloud scheduled task in their own Claude account**. It starts shortly before their usage resets and runs on a temporary machine hosted by Anthropic, with no connected apps and no internet access. It takes one task from a **shared project repo**, does it, and opens a pull request.
 
-There is no server that holds donor credentials, because there are no donor credentials to hold. Details and rejected options are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Only the steward can approve changes to that repo's `main` branch, and every run starts from `main`. So nothing a run does can affect another run until a person has read it.
 
-## Two issues that could change the plan
+There is no server, bot, signing key or stored credential. Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-**1. Provider terms.** Anthropic's documentation says plan limits assume "ordinary, individual usage." It also bars third parties from routing requests through users' plan logins. This design has each person use their own account, Anthropic's own scheduler and unmodified Claude Code, which avoids the clearest prohibitions. That does not make it approved. Get a written answer before inviting anyone beyond the friends pilot.
+## How we decide things
 
-**2. People may not want to donate.** Antipode is close to this design and works, but has had three donors in about a month. Token Commons combines scheduled runs with voting, and its published results all come from its author. So a hand-run pilot with friends comes before any building. See [docs/PILOT.md](docs/PILOT.md) and the [source review](docs/research/2026-12-27-source-review.md).
+- **Friends choose the goal together.** One person, one vote. Giving more usage doesn't buy extra votes.
+- **The steward has the final say on safety** and gives reasons for saying no.
+- **The steward is the only reviewer** until he says otherwise.
+- **Nobody's usage moves to a new goal without their agreement.** Anyone can switch off at any time, for any reason.
 
-## Phase 0A: Find out if anyone cares
+## Phase 0: Prove the assumptions
 
-Run the two-week pilot in [docs/PILOT.md](docs/PILOT.md). It needs one goal, three to five friends and no code.
+The design relies on documented behavior, but documentation isn't proof. These tests need a settings file and a prompt, not a program.
 
-**Exit:** at least three people donate in both weeks. Otherwise, change the goal once or stop.
-
-## Phase 0B: Prove the assumptions
-
-The design relies on documented behavior, but documentation is not proof. Run these tests with a throwaway GitHub account and a throwaway public repo. Record each result in `docs/spikes/`.
+**Test setup:** a friend creates a throwaway public repo, protects its `main` branch and invites the steward as a collaborator. The steward's account then plays the part of a friend who donates. The steward also makes two harmless "canary" repos that his Claude account can reach, one private and one public, so a leak or a stray change would be easy to see.
 
 | # | Question | If the answer is bad |
 |---|---|---|
-| S1 | With network access set to **None**, can a scheduled task still clone the donor's fork, fetch the public project and push to the fork? | Use **Limited** with a short domain list and re-review the risk |
-| S2 | With GitHub tools blocked, can the session read or write any repo that isn't attached? Try public, private and organization repos, and repeat with the tools on. | Stop. The design depends on this. Antipode had to fix a gap here |
-| S3 | What is the shortest setup path that can remove connectors, block GitHub tools and confirm both? See tests F1 to F5 in the [setup research](docs/research/2026-12-27-setup-friction.md). | Require Claude Code for setup and accept the extra step |
-| S4 | What personal information is visible inside the session: environment variables, claude.ai skills, memory, email address? | Block it, or require donors to turn it off |
-| S5 | **Likely answered: no.** Both projects say a cloud session can't see weekly usage. Confirm once. | Use timing, a fixed number of runs and a cost cap for each run |
-| S6 | What happens when the limit is reached with usage credits off? And on? Token Commons says a cloud run can't tell which it is. | Depends on D7 |
-| S7 | Do web search and web fetch still work at **None**? Can they be turned off? | Treat web content as hostile input |
-| S8 | Can the session change settings on the fork, enable GitHub Actions, or push workflow files? Compare both ways of connecting GitHub. | Allow only the safer connection method |
-| S9 | Can the verifier in the setup script be changed or skipped by repo content? | Move verification to the intake step and treat every run as unverified |
-| S10 | Do agent files such as `CLAUDE.md` load from attached repos before the verifier runs? | Expected yes. Confirm that the damage stays contained |
+| A | In a scheduled run, does the lock file on `main` remove connected apps, built-in GitHub tools, and the tools that add repos or create schedules? | Create tasks from Claude Code, which can block tools in the task itself. Costs an install |
+| B | Can run 1 weaken run 2? Have it try to push to `main`, approve or merge its own pull request, and change repo settings. | **Stop.** The design depends on this |
+| C | Can a run undo the lock partway through by editing its own copy of the file? | Add a second lock in the friend's environment, and test again |
+| D | With network access set to **None**, can a run still clone, push a branch and open a pull request? Are outside sites, web search and web fetch blocked? | Allow a short list of sites and review the risk again |
+| E | Can a run read the private canary repo, or change either one, even after undoing the lock? | Only friends whose Claude account can't reach their own repos may join |
+| F | What personal information can a run see: skills, memory, email address, account IDs? | Tell friends, or find a way to block it |
+| G | With usage credits off, does a run stop at the limit without a charge? What happens to a run still going when the week resets? | Rethink the schedule |
+| H | Do two runs that start together take different tasks? | Assign tasks by name |
 
-Also in Phase 0:
+**Run A and B first.** They decide whether the design works at all.
 
-- [x] Read the source of Antipode and Token Commons
-- [ ] Talk to both maintainers, then confirm decision D1
-- [ ] Send Anthropic a description of the design and ask whether it is allowed
-- [ ] Find a second person who will review security-sensitive changes
-- [ ] Create a GitHub organization, turn on required two-factor authentication, and set the repo rules in [SECURITY.md](SECURITY.md)
+**Exit:** B passes, every other test passes or its fallback is in place, the results are recorded in `docs/tests/`, and the steward has approved the design.
 
-**Exit:** S1 to S10 are recorded, S2 passes, and the steward has approved the architecture in writing.
+## Phase 1: One friend
 
-## Phase 1: One project, one donor
+- Set up the project repo with the settings in [SECURITY.md](SECURITY.md#project-repo-settings)
+- Write the run prompt, the lock file, five tasks and a one-page setup guide
+- Run the hostile-content tests in [SECURITY.md](SECURITY.md#hostile-content-tests)
+- Set up one friend together, on a call
 
-Build the smallest version that works from start to finish:
+**Exit:** four runs finish with no help, every hostile test is contained, and pausing has been tried.
 
-- Signed task list and verifier
-- Donor setup guide
-- Intake checks and the pull request bot
-- One **text-only** project, such as documentation or a glossary, whose sources are already in its repo
+## Phase 2: The group
 
-Then attack it. Run every red-team test in [SECURITY.md](SECURITY.md#red-team-tests).
-
-**Exit:** ten tasks complete without manual fixes, every red-team test is contained, and the pause switch has been tested.
-
-## Phase 2: Friends pilot
-
-Three to five invited people, one or two projects, four weekly cycles. The repos are public because cloud sessions and free rulesets work best that way, but only people on the donor list have results accepted.
-
-Measure:
+Three to five friends, one goal, four weeks.
 
 | Measure | Target |
 |---|---|
-| Setup time, first attempt, no help | Under 5 minutes |
-| Donors still active after four cycles | At least 60% |
-| Results merged | At least 50% |
-| Median human review time per result | Under 10 minutes |
-| Donors who hit a limit they wanted for themselves | 0 |
-| Security incidents affecting a donor | 0 |
+| Setup time, on a call | Under 5 minutes |
+| Effort from friends after setup | None |
+| Friends still switched on after four weeks, who say they want to stay | At least 3 |
+| Results merged | At least half |
+| Steward's review time per result | Under 10 minutes |
+| Unexpected charges or safety incidents | 0 |
 
-**Stop or rethink if** there is any donor compromise, if review takes longer than doing the work would, or if fewer than three people stay active.
+**Stop or rethink if** anyone is compromised, if reviewing takes longer than doing the work, or if fewer than three friends want to stay.
 
-## Phase 3: Browse page
+If it works, keep going. There is no Phase 3.
 
-A static GitHub Pages site generated from the project list: what each project does, its risk level, tasks waiting, recent results, and a **Donate** button that leads to the setup steps. No accounts, cookies, analytics or third-party scripts.
+## Decisions
 
-**Exit:** a person who has never used the terminal can finish setup unaided.
+**Settled**
 
-## Phase 4: Open to the public
+- Friends only, automated, one shared goal at a time
+- The steward is the only reviewer until he says otherwise
+- We don't wait for an answer from Anthropic at this size. Friends are told it hasn't been confirmed
+- The name
 
-All of these must be true first:
+**Settled when this draft is merged**
 
-- [ ] Written answer from Anthropic, or a design change that makes the question moot
-- [ ] Independent security review by someone who did not build it
-- [ ] At least two people who can pause the system, and a tested incident plan
-- [ ] Limits on new projects, new donors and results per person
-- [ ] Governance Stage 1 is running ([docs/GOVERNANCE.md](docs/GOVERNANCE.md))
+- One shared project repo instead of a copy for each friend
+- No signed task lists while it's only friends
 
-## What makes a good project
+The reasons and costs of both are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#choices-that-need-explaining).
 
-**Required:** public GitHub repo, open license, a named maintainer who reviews within a week, work that splits into small tasks, and results a reviewer can check quickly.
-
-**Not accepted:** anything that needs secrets or personal data, targets or profiles people, is offensive security work, mass-generates outreach or reviews, campaigns for a candidate or party, or gives individual medical, legal or financial advice. Also nothing that belongs to a donor's or maintainer's employer.
-
-**Start with text.** A bad paragraph is an error. A bad script can be an attack. Code projects come after the pilot and need stronger review.
-
-**Mind the network limit.** With general internet access off, tasks can only use what is in the repo. Research projects need a maintainer to add vetted sources first.
-
-## Decisions for the steward
+**Open**
 
 | # | Decision | Recommendation |
 |---|---|---|
-| D1 | Contribute, fork or build? | Build something small and borrow their patterns. Confirm after talking to both maintainers |
-| D2 | Name | Pliny Compute, after Pliny the Younger. Chosen 2026-12-27; the README explains the name |
-| D3 | License | Apache-2.0 for code, CC BY 4.0 for text |
-| D4 | First project | Text-only, sources in the repo, maintained by someone other than the steward if possible |
-| D5 | Second security reviewer | Needed before Phase 1 ends |
-| D6 | Default donation size | One run per week, with an option for three |
-| D7 | A cloud run can't check that paid overage is off. Accept a check at setup plus a cap on each run? | Yes for the friends pilot, and say so plainly. Decide again before opening to the public |
-
-## First issues to open
-
-**Now**
-
-1. Pick the pilot goal with friends
-2. Write the first five pilot tasks and set up the public test repo
-3. Ask Anthropic about the design
-4. Contact the maintainers of Antipode and Token Commons
-
-**During the pilot**
-
-5. Set up the organization, two-factor authentication and rulesets
-6. Find a second security reviewer
-7. Read the source of AgentFund and Good First Token
-
-**Only if the pilot passes**
-
-8. Run S2, the repo isolation test
-9. Run S1 and S7, the network tests
-10. Run S3 and S4, the setup and privacy tests
-11. Run S5 and S6, the usage and billing tests
-12. Run S8 to S10, the fork and verifier tests
+| 1 | The first goal | Something text-only that the group would read or use. Friends choose |
+| 2 | Should the project repo be private? | Yes, if the steward is willing to pay for GitHub Pro. A leak would then stay among friends. On GitHub's free plan it must be public, because the rule that protects `main` isn't enforced on free private repos |
+| 3 | Tasks per run | One. Five friends at ten minutes each is already about 50 minutes of review a week |
