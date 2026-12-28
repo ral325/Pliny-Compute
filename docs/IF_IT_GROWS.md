@@ -7,6 +7,7 @@ The friends-only design leans on people knowing each other. These are the things
 ## Before inviting anyone the steward doesn't know
 
 - [ ] **A second security reviewer.** One person can't catch his own mistakes.
+- [ ] **Approvals only a person can give.** Each donor's Claude would need its own GitHub account, separate from the one that approves changes.
 - [ ] **Signed task lists.** They protect everyone if the steward's account is taken over. The signature must cover the exact version of the source files and the project's name, and a run must be able to reject an old list.
 - [ ] **No shared write access.** Strangers would need their own copies of the repo. Each copy's `main` branch must be locked, or one hijacked run can weaken every later one.
 - [ ] **Tools blocked in the task itself**, not only in a file the AI can edit.
