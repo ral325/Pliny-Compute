@@ -6,14 +6,14 @@ Status: proposed. Letters in **[brackets]** refer to tests in [PLAN.md](../PLAN.
 
 ```mermaid
 flowchart TD
-    S[Steward approves] --> M[Project repo: main branch<br>tasks, sources, lock file]
+    S[Tasks approved by two people] --> M[Project repo: main branch<br>tasks, sources, lock file]
     M -->|every run starts here| R
     subgraph D[Friend's own Claude account]
       T[Weekly scheduled task] --> R[Temporary cloud session]
     end
     R -->|one new branch| P[Pull request]
-    P --> H[Steward reads it]
-    H -->|merge| M
+    P --> H[Someone else reads it]
+    H -->|approve and merge| M
 ```
 
 ## Parts
@@ -33,7 +33,7 @@ This repo is never attached to a friend's session, so its `CLAUDE.md` is never l
 3. **Claim.** It takes the first task that has no branch yet, and immediately pushes a branch named `claude/<task-id>` holding one small claim note of its own. If another run got there first, the push is refused and it tries the next task. **[H]** If a claim leads to nothing within a week, the steward deletes the branch and the task is free again.
 4. **Work.** It does that one task, using only files from `main`. It doesn't read issues, comments or other people's branches.
 5. **Hand in.** It pushes the result and opens a pull request. The same change deletes the task file and the claim note, so merging closes the task. **[D]**
-6. **Review.** The steward reads it and merges, or closes it and deletes the branch, which reopens the task.
+6. **Review.** Someone else in the group reads it on GitHub and approves it, or closes it and deletes the branch, which reopens the task.
 
 The check in step 2 is carried out by the AI, so it catches setup mistakes, not attacks. The protection against attacks is what the session can't reach.
 
@@ -42,7 +42,7 @@ The check in step 2 is carried out by the AI, so it catches setup mistakes, not 
 The target is under five minutes. **Draft only. Don't follow these steps yet.**
 
 1. Accept the GitHub invitation to the project repo.
-2. Open Claude Code on the web and connect GitHub. Don't give it access to your own repos.
+2. Open Claude Code on the web and connect GitHub. If GitHub asks which repos Claude can use, choose **Only select repositories**, not all of them.
 3. Create a cloud environment named "Pliny" with network access set to **None**.
 4. Create a scheduled task: paste the prompt, choose the project repo and the Pliny environment, remove every connector, and pick a weekly time a few hours before your usage resets.
 5. Check that usage credits are off.
@@ -58,12 +58,12 @@ The steward does this with each friend on a call. That catches mistakes, and it 
 | Repository | The project repo, only that one | With no repo chosen, Claude may create an ordinary chat task that ignores the lock file. With two repos, the lock file is ignored |
 | Claude project | None | A task created inside a Claude project ignores the lock file |
 | Network | **None** **[D]** | GitHub access uses a separate path and should still work |
-| Connected apps | Zero | They're all included by default, so they must be removed by hand. The lock file is a backup |
-| GitHub connection | The Claude GitHub App, not `/web-setup` **[E]** | `/web-setup` shares a token that may cover every repo the friend can use |
+| Connected apps | Zero | They're all included by default, so they must be removed by hand. The lock file is a backup. An app that has its own GitHub access could get around everything else here |
+| GitHub connection | The Claude GitHub App, limited to selected repos. Never `/web-setup` **[E]** | `/web-setup` shares a token that may cover every repo the person can use. On the steward's account, it might also be able to change the rules on `main` |
 | Usage credits | Off **[G]** | With credits on, runs can continue at the friend's expense |
 | Session link in commits | Off, in the lock file | Claude otherwise adds a link to the session to each commit |
 
-**Friends whose Claude account can already reach their own repos sit out until tests C and E pass.** Otherwise a hijacked run that undoes the lock might be able to read or change them.
+**Nobody runs this unattended while Claude can reach their other repos, until tests C and E pass.** That includes the steward. Otherwise a hijacked run that undoes the lock might be able to read or change them. Limiting the Claude app to selected repos is the quick fix.
 
 ## Choices that need explaining
 
@@ -71,13 +71,26 @@ The steward does this with each friend on a call. That catches mistakes, and it 
 
 An earlier draft gave each friend their own copy (a fork) and said nobody should donate to a repo they can write to. That had a hole. A hijacked run could change the main branch of the friend's own copy, and every later run would start from the changed version with its protections off.
 
-A shared repo closes this with one rule the steward sets once: only he can approve changes to `main`. GitHub applies that rule to the friend's account, and a collaborator can't switch it off. **[B]**
+A shared repo closes this with one rule, set once: every change to `main` needs a second person's approval. **[B]**
 
 It also removes a setup step for every friend, the bot that copied results, and the key the bot needed.
 
-**What it costs:** a hijacked run could tamper with other unmerged branches, or comment and close pull requests as that friend. It's visible and can be undone, and nothing reaches `main` unread.
+**What it costs:** a hijacked run could tamper with other unmerged branches, or comment and close pull requests as that friend. It's visible and can be undone, and it can't put its own work on `main`.
 
-**The steward's own account is the exception**, because it can approve changes. So the steward doesn't donate through this system, and he doesn't use Claude to review results in the project repo. A hidden instruction in a result could otherwise use his account to approve itself.
+### Two people for every change, on regular accounts
+
+An earlier draft let only the steward approve changes, which meant he couldn't donate: a hijacked run on his account could have approved itself. Now nobody can approve their own work, and nobody can skip the rule, including the steward. So everyone can donate from their regular account.
+
+**Why a run on the owner's account can't switch the rule off:** changing it needs GitHub's "administration" permission. The Claude app has read-only access to that. The steward checked on his own account on 2026-12-27. **[B]** has to confirm it.
+
+**What it doesn't stop:**
+
+- **GitHub counts accounts, not people.** A run could approve someone else's result without anyone reading it.
+- **One bad file could hijack two runs, which could then approve each other.** The file would have to get past a person first.
+
+We accept both while it's a few friends writing text. A deliberate attack is unlikely when there is so little to gain, and this still stops the likelier problem, which is a run doing something careless. Everyone should watch for merges that nobody remembers approving.
+
+**Switch to separate GitHub accounts for Claude if** test B fails, code tasks are added, the group grows, or there's something worth stealing.
 
 ### No signed task lists
 
@@ -115,8 +128,8 @@ A task is an instruction to an AI running in a friend's account, so it gets the 
 ## Stopping everything
 
 - **`OPEN_UNTIL`** holds one date, at most 30 days ahead. Runs stop after it, or if the file is missing. If the steward disappears, donations stop on their own.
-- **To pause,** the steward sets it to a past date. This takes effect at each friend's next run.
-- **Hard stop:** archive the project repo. GitHub then refuses every change, even from a run already going.
+- **To pause,** set it to a past date. Like any change, that needs a second person. It takes effect at each friend's next run.
+- **Emergency stop:** the steward archives the project repo, which he can do alone. GitHub then refuses every change, even from a run already going.
 - **Each friend** can turn off their own task, and can open a run in progress and stop it.
 
 ## Options considered
@@ -150,6 +163,6 @@ Anthropic, read 2026-12-27:
 
 GitHub, read 2026-12-27:
 
-- [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets): which plans enforce them, code owner approval, bypass for pull requests only
+- [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets): which plans enforce them, who can edit them, and the [approval options](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
 - [Limiting pull requests](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-pull-requests) and [issues](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-issues) to collaborators
 - [Collaborator permissions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository)

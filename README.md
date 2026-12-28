@@ -9,9 +9,9 @@ A small group of friends pools the Claude usage they would otherwise lose each w
 1. We pick a goal together and break it into small writing tasks.
 2. Each friend sets up one scheduled task in their own Claude account. This happens once.
 3. Near the end of their usage week, the task runs in Anthropic's cloud, does one piece of work and opens a pull request.
-4. A person reads the result before it is added.
+4. Someone else in the group reads the result and approves it before it is added.
 
-After setup, friends don't have to do anything.
+After setup, the only job is approving a short result now and then.
 
 ## Who it's for
 
