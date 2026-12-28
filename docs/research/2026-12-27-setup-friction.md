@@ -1,5 +1,12 @@
 # How far can setup friction be reduced?
 
+> **Kept as a record. The recommendation below is out of date.** The current design is in [ARCHITECTURE.md](../ARCHITECTURE.md). A review later the same day found these problems:
+>
+> - **The deny rule lived in each donor's own copy of the project.** A hijacked run could change that copy's main branch, so every later run would start without the rule. Tests F1 and F2 didn't look for this.
+> - **The three-step setup left out** turning the network off, removing connectors and checking usage credits.
+> - **The rule can be skipped without warning:** if no repo is chosen, if a second one is added, or if the task is created inside a Claude project.
+> - **Other tools matter too.** Claude can have tools that add repos to a session and create scheduled tasks. The rule's pattern should cover them, but that needs testing.
+
 Research on 2026-12-27. Based on Anthropic's documentation, other projects' source code and public security write-ups. **We haven't tested any of this yet.** The tests are at the end.
 
 ## Short answer

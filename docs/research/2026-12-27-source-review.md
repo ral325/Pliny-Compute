@@ -1,5 +1,7 @@
 # Source review: Antipode and Token Commons
 
+> **Kept as a record.** It was written when the project was aimed at the public. Correction: Antipode blocks two groups of tools, not one. Besides the built-in GitHub tools, its [`preflight.py`](https://github.com/eliorpom-cmd/antipode/blob/main/plugins/antipode/scripts/preflight.py) blocks the ones named `mcp__claude-code-remote__*`. In a Claude cloud session we checked, that group could add repos and create scheduled tasks.
+
 Read on 2026-12-27. Antipode at commit `fdd9082`, Token Commons at `4ed9078`. We read the documentation, donor instructions and key scripts, not every line. Nothing was installed or run.
 
 ## Summary
@@ -37,7 +39,7 @@ A cloud session can't see the donor's weekly usage, or whether paid overage is o
 | Hands-off | No, donor starts each one | Yes |
 | Needs the computer on | At the start | Throughout |
 
-**Our choice:** donor safety is first, so stay in the cloud and accept less exact timing. The cost is that a cloud run can't confirm paid overage is off. See decision D7 in [PLAN.md](../../PLAN.md).
+**Our choice:** donor safety is first, so stay in the cloud and accept less exact timing. The cost is that a cloud run can't confirm paid overage is off. The current plan asks friends to keep usage credits off.
 
 ## What to borrow from Antipode
 

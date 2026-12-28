@@ -16,6 +16,8 @@ Updated 2026-12-27. Antipode and Token Commons are based on their source; see th
 
 ## What to borrow
 
+Items 2 to 4 are handled differently, or parked, while the project is only for friends. See [ARCHITECTURE.md](ARCHITECTURE.md#choices-that-need-explaining).
+
 1. **Run in the cloud, not on the donor's computer** (Antipode). This removes the worst risk and most of the setup.
 2. **Sign the task list and pin what was reviewed** (AgentFund, Antipode). A compromised website or changed repo then can't swap in new instructions.
 3. **Keep credentials out of the place where the agent works** (AgentFund).
@@ -56,10 +58,4 @@ Done: Antipode, Token Commons. Next: AgentFund, Good First Token, Tokens for Goo
 
 ## Contribute, fork or build?
 
-| Choose | If |
-|---|---|
-| **Contribute** | Antipode or Token Commons would accept hands-off scheduling, broader projects and this security model |
-| **Fork** | The code is sound, but the goals or governance differ |
-| **Build** | The simplest design needs so little code that reusing theirs adds more risk than it saves |
-
-**Current leaning: build something small and borrow patterns.** Neither project has a community to join yet. Talk to both maintainers before deciding. They have already met problems this plan can only guess at.
+**Build something small.** The friends-only design needs a settings file, a prompt and some task files, so there is little to reuse. Neither Antipode nor Token Commons has a community to join yet. Talking to both maintainers is still worthwhile, because they have already met problems this plan can only guess at.

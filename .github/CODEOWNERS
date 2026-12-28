@@ -1,11 +1,2 @@
-# Replace STEWARD and SECOND-REVIEWER with real GitHub usernames.
-# Until then, GitHub will report these lines as invalid and won't enforce them.
-# Listing two owners means EITHER can approve. To require both on High changes,
-# also set the ruleset to need two approvals on these paths, or enforce it by hand.
-
-*                         @STEWARD
-
-/SECURITY.md              @STEWARD @SECOND-REVIEWER
-/CLAUDE.md                @STEWARD @SECOND-REVIEWER
-/.github/                 @STEWARD @SECOND-REVIEWER
-/docs/ARCHITECTURE.md     @STEWARD @SECOND-REVIEWER
+# The steward is the only reviewer until he says otherwise.
+*    @ral325
