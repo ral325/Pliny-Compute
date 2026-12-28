@@ -29,7 +29,7 @@ These are requirements. Nobody joins until each one has been tested.
 
 ## What to know before joining
 
-- **Your work appears under your GitHub username.**
+- **The shared repo is public.** Anyone can see your GitHub username and everything your runs write there. If something private slipped in, deleting it later might not be enough.
 - **The session can see the skills you've turned on in Claude.** If one contains something private, turn it off or don't join.
 - **We haven't asked Anthropic whether this use is fine.** If they objected, the risk would fall on your account.
 - **No system has zero risk.** [SECURITY.md](SECURITY.md) says what could still go wrong.

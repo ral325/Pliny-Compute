@@ -31,7 +31,7 @@ This repo is never attached to a friend's session, so its `CLAUDE.md` is never l
 1. **Start.** A new temporary machine starts with a fresh copy of the project repo's `main` branch. Its lock file (`.claude/settings.json`) removes connected apps, GitHub tools and web tools. **[A]**
 2. **Check.** The run confirms that one repo is attached, none of the blocked tools are visible, an outside website can't be reached, and today is before the date in the `OPEN_UNTIL` file. If anything is off, it stops and says why.
 3. **Claim.** It takes the first task that has no branch yet, and immediately pushes a branch named `claude/<task-id>` holding one small claim note of its own. If another run got there first, the push is refused and it tries the next task. **[H]** If a claim leads to nothing within a week, the steward deletes the branch and the task is free again.
-4. **Work.** It does that one task, using only files in the repo.
+4. **Work.** It does that one task, using only files from `main`. It doesn't read issues, comments or other people's branches.
 5. **Hand in.** It pushes the result and opens a pull request. The same change deletes the task file and the claim note, so merging closes the task. **[D]**
 6. **Review.** The steward reads it and merges, or closes it and deletes the branch, which reopens the task.
 
@@ -151,4 +151,5 @@ Anthropic, read 2026-12-27:
 GitHub, read 2026-12-27:
 
 - [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets): which plans enforce them, code owner approval, bypass for pull requests only
+- [Limiting pull requests](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-pull-requests) and [issues](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-issues) to collaborators
 - [Collaborator permissions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository)

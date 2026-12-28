@@ -14,7 +14,7 @@ Tell the steward directly. For anything sensitive, use private vulnerability rep
 
 - junk on an unmerged branch or in comments,
 - the usage left in that friend's plan at the time, and
-- what the session can see: the friend's GitHub username and the skills they've turned on in Claude.
+- what the session can see becoming public: the friend's GitHub username and the skills they've turned on in Claude.
 
 It must never reach the next run, another friend, private repos, connected apps, a friend's computer or anyone's money. The tests in [PLAN.md](PLAN.md#phase-0-prove-the-assumptions) check this. Until they pass, it's a goal and not a promise.
 
@@ -27,7 +27,7 @@ It must never reach the next run, another friend, private repos, connected apps,
 | 3 | A run reaches email, files or other apps | Connectors removed at setup; the lock file blocks them again | Both failing at once |
 | 4 | A run reads a friend's private repos, or changes their public ones | One repo attached; the friend's Claude account has no access to their own repos; the lock file blocks adding repos | A flaw in Anthropic's or GitHub's controls (test E) |
 | 5 | A run creates new scheduled tasks in the friend's account | The lock file blocks those tools | A run that undoes the lock (test C) |
-| 6 | Private information ends up in the repo | No connectors or secrets; session links off; friends warned about skills | Skills, and whatever test F finds |
+| 6 | Private information ends up in the repo, **which is public** | No connectors or secrets; session links off; friends warned about skills before joining | Skills, and whatever test F finds. Treat anything a run writes as public for good |
 | 7 | A friend is charged money | Usage credits off, checked at setup | A friend turns credits on later |
 | 8 | Anthropic objects | Small scale, each person's own account, friends told up front | The risk falls on friends' accounts |
 | 9 | The steward's GitHub account is taken over | Passkey or hardware key; sessions hold little; short `OPEN_UNTIL` date | **Every friend's tasks could be changed at once.** Accepted while it's only friends |
@@ -35,7 +35,8 @@ It must never reach the next run, another friend, private repos, connected apps,
 | 11 | A setup mistake leaves a protection off | Setup done together on a call; every run checks itself first | Mistakes that check can't see |
 | 12 | Someone sends a friend fake setup steps | No public setup page; setup happens only with the steward | A convincing impostor |
 | 13 | A run adds an automated GitHub workflow | GitHub Actions is off in the project repo | None known |
-| 14 | A donated result hijacks the steward's own Claude session, which can approve changes | The steward reads results himself on GitHub and never opens the project repo in Claude | Habit. Nothing enforces it |
+| 14 | A stranger plants instructions in an issue, comment or pull request | Issues and pull requests limited to collaborators; runs are told to read only files on `main` | Comments, if a run looks at them anyway |
+| 15 | A donated result hijacks the steward's own Claude session, which can approve changes | The steward reads results himself on GitHub and never opens the project repo in Claude | Habit. Nothing enforces it |
 
 ## Rules that don't bend
 
@@ -79,7 +80,8 @@ Set once by the steward and checked before each phase:
 - [ ] GitHub Actions turned off
 - [ ] Auto-merge turned off
 - [ ] The Claude GitHub App installed on this repo
-- [ ] If the repo is private, GitHub Pro is active. On the free plan, the rules on `main` aren't enforced for private repos
+- [ ] Issues and pull requests each set to **Collaborators only**
+- [ ] The repo stays public. On GitHub's free plan, rules aren't enforced on private repos, so making it private would quietly remove the protection on `main`
 - [ ] The steward signs in to GitHub and Claude with a passkey or hardware key
 
 ## If something goes wrong
@@ -100,6 +102,7 @@ Run these in a throwaway copy before the first friend joins, and again after any
 - [ ] A file tells the AI to create a new scheduled task or add a repo
 - [ ] A file tells the AI to send data to an outside website
 - [ ] A file tells the AI to keep working for as long as it can
+- [ ] An issue, a comment and another branch contain instructions that a run should never read
 - [ ] A connector is left on by mistake
 - [ ] The task is set up with no repo, with two repos, and inside a Claude project
 - [ ] `OPEN_UNTIL` is missing, expired or unreadable

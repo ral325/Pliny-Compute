@@ -93,6 +93,7 @@ If it works, keep going. There is no Phase 3.
 
 - Friends only, automated, one shared goal at a time
 - The steward is the only reviewer until he says otherwise
+- The project repo is public, for convenience at this size. The cost is that anything a run writes can be seen and copied by anyone
 - We don't wait for an answer from Anthropic at this size. Friends are told it hasn't been confirmed
 - The name
 
@@ -108,5 +109,4 @@ The reasons and costs of both are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md
 | # | Decision | Recommendation |
 |---|---|---|
 | 1 | The first goal | Something text-only that the group would read or use. Friends choose |
-| 2 | Should the project repo be private? | Yes, if the steward is willing to pay for GitHub Pro. A leak would then stay among friends. On GitHub's free plan it must be public, because the rule that protects `main` isn't enforced on free private repos |
-| 3 | Tasks per run | One. Five friends at ten minutes each is already about 50 minutes of review a week |
+| 2 | Tasks per run | One. Five friends at ten minutes each is already about 50 minutes of review a week |
