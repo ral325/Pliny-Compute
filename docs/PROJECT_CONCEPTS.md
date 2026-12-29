@@ -2,7 +2,7 @@
 
 Updated 2026-12-29. Ideas for what the group's donated usage could work on. **Nothing here has been chosen.** Friends pick the goal together in [issue #1](https://github.com/ral325/Pliny-Compute/issues/1).
 
-These came from a quick web scan, mostly search summaries. Check the sources before relying on them.
+These came from quick web scans on 2026-12-29, mostly search summaries. "We didn't find one" doesn't mean none exists. Check the sources before relying on them.
 
 ## What makes a good first goal
 
@@ -15,26 +15,25 @@ These came from a quick web scan, mostly search summaries. Check the sources bef
 
 ## At a glance
 
-| # | Concept | Fits the current plan? |
-|---|---|---|
-| 1 | Neighborhood resilience kit | Yes |
-| 2 | Neighborhood radio mesh | Guides yes, settings checker no |
-| 3 | Private links between distant meshes | Guides only |
-| 4 | Offline dead drop box | Design notes only |
-| 5 | Group decision playbook | Yes |
-| 6 | Worker co-op starter kit | Yes, if we find an expert reviewer |
-| 7 | Local landlord lookup | No |
-| 8 | City hall watch | Yes, if people add the documents by hand |
+Numbers match the entries below.
 
-## Concepts
+| Fit with the current plan | Ideas |
+|---|---|
+| **Fits now.** Text only | 1, 5, 9, 11, 15, 16, 19, 22, 24, 30 |
+| **Fits in part, or with conditions.** The main doubt says why | 2, 3, 6, 8, 10, 12, 13, 17, 20, 25 |
+| **Not yet.** Needs code, large data, hands-on testing or other people's records | 4, 7, 14, 18, 21, 23, 26, 27, 28, 29 |
+
+**Claude's suggestion, not a decision:** start with 30 (proven but unused: heat), with 1 (the resilience kit) as the place its findings end up. It's text, it gives regular runs something new to read, and people could use it directly.
+
+## Ideas in detail
 
 ### 1. Neighborhood resilience kit
 
-A free, printable, translatable plan that helps a block or apartment building look after itself in the days after a disaster.
+A free, printable, translatable plan that helps a block or apartment building look after itself in the days after a disaster. Regular runs could then keep it current and help with more languages.
 
 - **Why:** Washington State [discontinued its Map Your Neighborhood workbooks](https://mil.wa.gov/MYN) in 2021. Portland [replaced them](https://volunteerpdx.net/index.php/Community_Education_Curricula), citing copyright, poor home printing, dated ideas and little beyond English.
 - **Main doubt:** Los Angeles already offers [free neighborhood workshops and guides](https://ready.lacity.gov/), including one for apartment buildings. We'd need to show what's missing.
-- **Watch for:** Safety steps must come from official sources.
+- **Watch for:** Safety steps must come from official sources. A fluent speaker must check every translation.
 - **First step:** Compare the Los Angeles and Portland materials page by page.
 
 ### 2. Neighborhood radio mesh
@@ -102,10 +101,86 @@ A regular plain-language digest of what one Los Angeles council committee is abo
 - **Watch for:** Runs have no internet access, so someone must add documents by hand. Collecting them automatically would need code and its own security review. Keep the wording neutral, and don't use it for anything urgent.
 - **First step:** Follow the existing services for two weeks and note what they miss.
 
+## More ideas
+
+Shorter entries. All need a proper look before anyone votes on them.
+
+### Communication and privacy
+
+| # | Idea | Why | Main doubt |
+|---|---|---|---|
+| 9 | **"Who are you protecting against?"** A plain guide to which privacy tool fits which risk | Encryption hides what you say, but not always who you talk to, or when. People often expect more than a tool can give | [EFF](https://ssd.eff.org/) already covers much of this |
+| 10 | **Combined neighborhood network.** Bluetooth nearby, radio between buildings, and phones or drop boxes that carry messages the rest of the way | Each covers a gap the others leave, and it can work with no internet. Joins ideas 2 and 4 | Only design notes fit now. The rest is code and hardware |
+
+### Work and money
+
+| # | Idea | Why | Main doubt |
+|---|---|---|---|
+| 11 | **Los Angeles union contract guide.** Explain and compare city workers' contracts | The city posts them as [separate documents with many amendments](https://cao.lacity.gov/content/MOUs/MOU.cfm). New York has [a searchable site](https://vitalcity-nyc.github.io/nyc-labor-contracts/methodology.html); we didn't find one here | Unions may already do this. It must quote the contract and send people to their union rep |
+| 12 | **Worker buyout kits.** Trade-by-trade guides for workers taking over a business when the owner retires | In 2022, about [92% of small business exits were closures](https://olin.washu.edu/docs/research/silver-tsunami-ownership-transitions.pdf), not sales or handovers | Each deal is slow and personal. Needs legal review. Overlaps with 6 |
+| 13 | **What injury reports say.** Sort employers' written accounts of workplace injuries by cause and industry | [OSHA publishes them](https://www.osha.gov/itadata), with case details starting from 2023 | Reports may contain personal details, so check before copying any. They show only what employers reported |
+| 14 | **Retirement plan costs.** Show workers what their plan reports paying | [Millions of filings](https://www.form5500.org/tools/plan-lookup/) are public | Number work, which needs code. Some lookup sites exist |
+| 15 | **Why alternative economies failed.** A comparable record of time banks, local currencies and co-ops | The lessons are scattered. One study found [coordinator burnout](https://www.ijccr.net/article/download/9299/9049/25273) ends many time banks | Many sources are copyrighted and can't be copied here |
+
+### Local government
+
+| # | Idea | Why | Main doubt |
+|---|---|---|---|
+| 16 | **Tenant rules tracker.** Explain what changed when rent and eviction rules are updated | Rules change often and are hard to read | We haven't checked who does this. Mistakes could hurt someone |
+| 17 | **Utility rate watch.** Explain requests to raise power and gas prices, and how to object | Few people weigh in. One gas case drew [about 27 online comments](https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M608/K773/608773973.PDF) | Long technical filings. Consumer groups already work on this |
+| 18 | **City card spending review.** Check Los Angeles purchasing-card records for problems | The City Controller invited the public to dig into [the data](https://pcard.lacontroller.app/) in December 2026 | It names city workers, and our results are public. Leads should go privately to the Controller. A plain guide to the card rules would fit the plan |
+
+### Knowledge and invention
+
+| # | Idea | Why | Main doubt |
+|---|---|---|---|
+| 19 | **Forgotten inventions.** Turn useful expired patents into plain guides for homes and communities | Anyone can use an expired patent. The AI tools we found [rank them by commercial value](https://patenteer.io/) | Many never worked or leave out details. No pressure vessels, ammonia or fire at first |
+| 20 | **Books nobody has translated** | [About 90% of Renaissance Latin](https://www.internetarchive.eu/2026/06/17/most-of-the-renaissance-has-never-been-read-source-library-is-opening-it/) has no modern translation. Source Library already lets people [lend their own Claude](https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/issues/6418) | Needs readers of the original language. Their notes stress having a person present, so read why |
+| 21 | **Machine-checked math and physics** | Software checks each proof, which cuts review work. [Prove2Me](https://neurips.cc/virtual/2026/loc/atlanta/168467) takes help from anyone with an AI agent | It's code, and far from everyday use |
+| 22 | **NASA's lessons learned.** Connect [public reports](https://llis.nasa.gov/) on what went wrong across missions | Shows which mistakes repeat, and what fixed them | Helps ordinary people least directly |
+| 23 | **Finishing open-source machines** | Open Source Ecology's 50-machine set is [about a third done](https://wiki.opensourceecology.org/wiki/Open_Source_Ecology) | The missing part may be building and testing |
+
+### Very ambitious
+
+| # | Idea | Why | Main doubt |
+|---|---|---|---|
+| 24 | **Shadow city.** A full, costed plan for running Los Angeles as if residents owned it, updated each year | Makes a different way of running things concrete enough to argue with | Enormous. We haven't looked for earlier attempts |
+| 25 | **Source code for the supermarket.** Open, tested recipes for everyday products | Any town or co-op could make its own. We found nothing that covers a whole store | People must test every recipe. Start with soap, not sunscreen |
+| 26 | **Civilization, but tested.** Instructions for rebuilding technology, where a step counts only once someone has done it | [Maps of technology](https://github.com/pwyhack/tt) exist. Tested steps are rarer | Thousands of people and many years |
+
+### Large public data
+
+| # | Idea | Why | Main doubt |
+|---|---|---|---|
+| 27 | **Audits of public money.** Find repeat problems at cities, schools and nonprofits | One count found [35% of 2024 findings were repeats](https://www.grantguard.ai/audit-ready/common-single-audit-findings) | Large data. Reading a few by hand could fit now |
+| 28 | **Health insurers' prices, or ocean sound recordings** | Public, huge and hard to use | Needs special software. Companies already work on the prices |
+| 29 | **Space data:** SETI signals, Moon temperature maps, or NASA missions that were never built | Much of it is public. [Second Listen](https://github.com/BitQuilt/second-listen) already uses volunteers' AI on SETI data | Mostly needs code. Second Listen runs on volunteers' computers, which our rules don't allow. The unbuilt missions are text, but we haven't checked who covers them |
+
+### Science for everyone
+
+#### 30. Proven but unused: heat
+
+A regular review of research on keeping homes and people cool or warm cheaply. Each entry says what was found, whether anyone has repeated it, who could use it, what it costs, why it isn't used, and what an ordinary person or building could do now.
+
+- **Why:** This began as a review of all new science. New results are the least reliable, and AI is [poor at forecasting real impact](https://arxiv.org/html/2605.07208.pdf). Older, repeated findings that people overlook are a safer bet.
+- **Main doubt:** We haven't checked who else does this. Someone in the group must be able to judge the work.
+- **Watch for:** Use only papers whose license allows reposting. Avoid medical advice.
+- **First step:** Look for similar projects, then write three sample entries.
+
+If heat isn't the right field, the same format works for another one.
+
 ## Set aside
 
-**A new secure chat app.** Signal is already strong, and a mistake could put people at real risk. That's too much for a small group reviewing AI-written code.
+| Idea | Why not |
+|---|---|
+| A new secure chat app | Signal is already strong, and a mistake could put people at real risk. Too much for a small group reviewing AI-written code |
+| Bluetooth alone as a network | It breaks wherever there's a gap between people, and [apps already exist](https://en.wikipedia.org/wiki/BitChat) |
+| A second global internet | Long-distance links cost too much. A local network that works during outages is realistic (idea 10) |
+| Layoff tracking | A [free national tracker](https://boingboing.net/2026/05/29/site-tracks-significant-u-s-layoffs.html) with open code exists |
+| Food pantry listings | Staying accurate takes constant phone calls |
+| A repair manual library | [iFixit](https://www.ifixit.com/biomed) and others cover it well |
+| Letting donated runs search the open web for ideas | Any page can carry hidden instructions. A person can do the searching in an ordinary chat instead |
 
 ## Adding an idea
 
-Copy the format above: what it is, why, the main doubt, what to watch for, and the first step. Leave out personal details, because this repo is public.
+Say what it is, why it matters and the main doubt. If the group likes it, add what to watch for and a first step. Leave out personal details, because this repo is public.
