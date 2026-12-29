@@ -19,7 +19,7 @@ Numbers match the entries below.
 
 | Fit with the current plan | Ideas |
 |---|---|
-| **Fits now.** Text only | 1, 5, 9, 11, 15, 16, 19, 22, 24, 30 |
+| **Fits now.** Text only | 1, 5, 9, 11, 15, 16, 19, 22, 24, 30, 31 |
 | **Fits in part, or with conditions.** The main doubt says why | 2, 3, 6, 8, 10, 12, 13, 17, 20, 25 |
 | **Not yet.** Needs code, large data, hands-on testing or other people's records | 4, 7, 14, 18, 21, 23, 26, 27, 28, 29 |
 
@@ -168,6 +168,19 @@ A regular review of research on keeping homes and people cool or warm cheaply. E
 - **First step:** Look for similar projects, then write three sample entries.
 
 If heat isn't the right field, the same format works for another one.
+
+### A different way to choose
+
+#### 31. Friends' request board
+
+Instead of one fixed goal, friends post things they'd like done, vote, and the donated runs work through the winners. Any idea on this page could be a post.
+
+- **How it could work:** Requests are GitHub issues, and votes are thumbs-ups, one per person. Someone rewrites the winner as small tasks and a second person approves them. When the work is done, whoever asked says if it helped.
+- **Why:** Every task starts with a real person who wants it. It needs no new software.
+- **Main doubt:** Posting is easy and finishing is hard. The public [World Issue Tracker](https://worldissuetracker.com/stream) has a similar aim, but when we looked, nearly all its newest posts came from AI agents or automatic imports, with almost no replies. A small group that knows each other may do better.
+- **Watch for:** Runs must never read the issues, because a post could carry hidden instructions. A person always writes the task. The board could be a private repo, but finished work in the project repo is public, so nobody should post anything personal.
+- **Would need:** A change to [PLAN.md](../PLAN.md), which now says one shared goal at a time.
+- **First step:** Ask three friends to each post one request, and see if any would make a good task.
 
 ## Set aside
 
