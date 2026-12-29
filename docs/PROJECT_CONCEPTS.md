@@ -20,7 +20,7 @@ Numbers match the entries below.
 | Fit with the current plan | Ideas |
 |---|---|
 | **Fits now.** Text only | 1, 5, 9, 11, 15, 16, 19, 22, 24, 30, 31 |
-| **Fits in part, or with conditions.** The main doubt says why | 2, 3, 6, 8, 10, 12, 13, 17, 20, 25 |
+| **Fits in part, or with conditions.** The main doubt says why | 2, 3, 6, 8, 10, 12, 13, 17, 20, 25, 32 |
 | **Not yet.** Needs code, large data, hands-on testing or other people's records | 4, 7, 14, 18, 21, 23, 26, 27, 28, 29 |
 
 **Claude's suggestion, not a decision:** start with 30 (proven but unused: heat), with 1 (the resilience kit) as the place its findings end up. It's text, it gives regular runs something new to read, and people could use it directly.
@@ -168,6 +168,19 @@ A regular review of research on keeping homes and people cool or warm cheaply. E
 - **First step:** Look for similar projects, then write three sample entries.
 
 If heat isn't the right field, the same format works for another one.
+
+### Open research question
+
+#### 32. Proving someone is a person, using only a map of who knows whom
+
+Can a network of connections show that each account is a different real person, with no ID, face scan or central authority? This is called proof of personhood.
+
+- **Why:** It would allow fair online voting and sharing without handing over personal data.
+- **What's known:** A pure version looks impossible. An attacker can build a fake network with the same shape as the real one, and [no reputation system that treats everyone alike can resist fakes](https://www.researchgate.net/publication/228367243_Sybilproof_reputation_mechanisms). Known methods start from someone you trust, and work only while the attacker has [few links to honest people](https://www.cs.cornell.edu/lorenzo/papers/Alvisi13SoK.pdf).
+- **The question worth asking:** What is the least you have to add? Three leads: limit a group's influence instead of counting people, use how long connections have lasted, and find the smallest set of assumptions that still gives a guarantee.
+- **Main doubt:** Researchers have worked on this for about 20 years. [BrightID](https://forum.brightid.org/t/aura-a-new-verification-for-brightid/393) tried it in practice and found that attackers talk honest users into connecting with them.
+- **Watch for:** AI can write convincing proofs that are wrong. Give each run one narrow question, and have a separate run try to break the answer. Never use real people's connections as test data. Reading and mapping papers fits now; simulations and machine-checked proofs need code.
+- **First step:** A short map of the main results, what each one assumes, and which gaps still look open.
 
 ### A different way to choose
 
