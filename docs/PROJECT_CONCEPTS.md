@@ -24,6 +24,7 @@ These came from a quick web scan, mostly search summaries. Check the sources bef
 | 5 | Group decision playbook | Yes |
 | 6 | Worker co-op starter kit | Yes, if we find an expert reviewer |
 | 7 | Local landlord lookup | No |
+| 8 | City hall watch | Yes, if people add the documents by hand |
 
 ## Concepts
 
@@ -91,6 +92,15 @@ A way for Los Angeles tenants to see who owns their building and what else that 
 - **Why:** Tenant group SAJE says [little public data is collected](https://www.saje.net/what-we-do/campaigns/who-owns-la/) on who owns rentals there.
 - **Main doubt:** SAJE already runs a tool called OWN-IT!. This would also need code and outside data, and a mistake could wrongly accuse someone.
 - **First step:** None unless SAJE or another tenant group asks for help.
+
+### 8. City hall watch
+
+A regular plain-language digest of what one Los Angeles council committee is about to decide, who it affects, and how to comment before the vote.
+
+- **Why:** New documents keep arriving and few people have time to read them, which suits regular donated usage. Each claim can be checked against the source.
+- **Main doubt:** Others already do much of this. [LA Council Watch](https://lacouncilwatch.org/) has AI summaries of council files by committee, [The Common](https://thecommonnews.com/newsletters/los-angeles) offers a weekly digest, and the city opened its own [tracking site with email alerts](https://statescoop.com/los-angeles-launches-website-to-make-city-council-proceedings-easier-to-follow/) in October 2026. We'd need a narrower gap, such as how to comment in time.
+- **Watch for:** Runs have no internet access, so someone must add documents by hand. Collecting them automatically would need code and its own security review. Keep the wording neutral, and don't use it for anything urgent.
+- **First step:** Follow the existing services for two weeks and note what they miss.
 
 ## Set aside
 
