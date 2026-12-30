@@ -52,6 +52,7 @@ The name has no connection to "Pliny the Liberator," the online persona known fo
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How it works, and why it's built this way |
 | [SECURITY.md](SECURITY.md) | What could go wrong, the rules, and how changes are reviewed |
 | [docs/IF_IT_GROWS.md](docs/IF_IT_GROWS.md) | What must change before anyone beyond friends joins |
+| [docs/PROJECT_CONCEPTS.md](docs/PROJECT_CONCEPTS.md) | Ideas for what the group could work on. None chosen yet |
 | [docs/PRIOR_ART.md](docs/PRIOR_ART.md) | What similar projects built and what to borrow |
 | [docs/research/](docs/research/) | Notes behind the design, kept as a record |
 | [CLAUDE.md](CLAUDE.md) | Rules for AI agents that help build this repo |
