@@ -20,7 +20,7 @@ Background for idea 32 in [PROJECT_CONCEPTS.md](../PROJECT_CONCEPTS.md). Written
 
 **Without a seed, it fails.** Cheng and Friedman proved that [no scoring rule that treats everyone alike can resist fakes](https://www.researchgate.net/publication/228367243_Sybilproof_reputation_mechanisms). An attacker can copy the shape of the honest network. Their proof is about reputation scores, which is close to personhood but not identical.
 
-**With a seed, damage can be limited.** Trust can work like water in pipes: it can be passed on but not created. What reaches the fakes is then capped by the bad links, however many fakes there are. In tests, one voting system held fakes to [about one vote per bad link](https://www.usenix.org/legacy/event/nsdi09/tech/full_papers/tran/tran_html/index.html).
+**With a seed, damage can be limited.** Trust can work like water in pipes: it can be passed on but not created. What reaches the fakes is then capped by the bad links, however many fakes there are. In tests, one voting system held fakes to [about one vote per bad link](https://www.usenix.org/legacy/event/nsdi09/tech/full_papers/tran/tran.pdf).
 
 **That relies on bad links being rare.** With [unlimited bad links, no method works](https://www.cs.cornell.edu/lorenzo/papers/Alvisi13SoK.pdf).
 
@@ -87,8 +87,9 @@ This needs code, so it waits until the plan allows it. Use made-up or already pu
 
 | Work | How much |
 |---|---|
-| Ford 2020; Idena study; Alvisi et al. 2013 survey; Encointer; Grassroots Federation; Shahaf et al. on [mutual sureties](https://arxiv.org/abs/1904.09630); Cheng and Friedman 2006 on PageRank | Large parts |
+| Ford 2020; Idena study; Alvisi et al. 2013 survey; Shahaf et al. on [mutual sureties](https://arxiv.org/abs/1904.09630); Cheng and Friedman 2006 on PageRank | Large parts |
 | Cheng and Friedman 2005; SumUp; SybilLimit; Viswanath et al. 2010; Poupko et al. on [community growth](https://arxiv.org/abs/1901.00752); credit networks | Abstract or excerpts |
+| Encointer; Grassroots Federation | An AI summary of the paper that answered specific questions, not the text itself |
 | SybilExposer; the Renren study; [A Cryptographic Framework for Proof of Personhood](https://eprint.iacr.org/2026/333); [De-SyRIS](https://eprint.iacr.org/2026/1723) | Abstract or summary only |
 | Douceur 2002; Levien on [trust metrics](http://www.levien.com/thesis/compact.pdf); SybilRank; research on rewarding honest reports when people collude | Not read, or only a search excerpt |
 
