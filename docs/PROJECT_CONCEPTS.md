@@ -177,10 +177,11 @@ Can a network of connections show that each account is a different real person, 
 
 - **Why:** It would allow fair online voting and sharing without handing over personal data.
 - **What's known:** A pure version looks impossible. An attacker can build a fake network with the same shape as the real one, and [no reputation system that treats everyone alike can resist fakes](https://www.researchgate.net/publication/228367243_Sybilproof_reputation_mechanisms). Known methods start from someone you trust, and work only while the attacker has [few links to honest people](https://www.cs.cornell.edu/lorenzo/papers/Alvisi13SoK.pdf).
-- **The question worth asking:** What is the least you have to add? Three leads: limit a group's influence instead of counting people, use how long connections have lasted, and find the smallest set of assumptions that still gives a guarantee.
+- **The question worth asking:** What is the least you have to add? The current lead: small groups check themselves, groups check each other, and each group's total influence is capped so that adding fakes gains nothing.
 - **Main doubt:** Researchers have worked on this for about 20 years. [BrightID](https://forum.brightid.org/t/aura-a-new-verification-for-brightid/393) tried it in practice and found that attackers talk honest users into connecting with them.
 - **Watch for:** AI can write convincing proofs that are wrong. Give each run one narrow question, and have a separate run try to break the answer. Never use real people's connections as test data. Reading and mapping papers fits now; simulations and machine-checked proofs need code.
-- **First step:** A short map of the main results, what each one assumes, and which gaps still look open.
+- **Done so far:** [A research summary](research/2026-12-29-proof-of-personhood.md) of what's proven, what already exists, and what looks open.
+- **First step:** Read the closest earlier work it lists, then plan a small simulation.
 
 ### A different way to choose
 
